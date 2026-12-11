@@ -50,6 +50,7 @@ namespace AirlineManagement.Forms
                     Код = sale.Id,
                     Рейс = sale.FlightId,
                     Сотрудник = sale.EmployeeId,
+                    Дата = sale.SaleDate?.ToString("dd.MM.yyyy") ?? "Не указана",
                     Количество = sale.TicketsSold,
                     Цена = sale.PricePerTicket
                 }).ToList());

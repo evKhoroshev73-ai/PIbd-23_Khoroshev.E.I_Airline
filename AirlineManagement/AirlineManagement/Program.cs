@@ -1,5 +1,6 @@
 using AirlineManagement.Data;
 using AirlineManagement.Forms;
+using AirlineManagement.Reports;
 using AirlineManagement.Repositories;
 using AirlineManagement.Repositories.Implementations;
 using AirlineManagement.Repositories.Interfaces;
@@ -41,6 +42,12 @@ internal static class Program
         container.RegisterType<IEmployeeRepository, EmployeeRepository>();
         container.RegisterType<IFlightExecutionRepository, FlightExecutionRepository>();
         container.RegisterType<ITicketSaleItemRepository, TicketSaleItemRepository>();
+        container.RegisterType<CatalogReport>();
+        container.RegisterType<FlightOperationsReport>();
+        container.RegisterType<DailySalesReport>();
+        container.RegisterType<CatalogReportForm>();
+        container.RegisterType<FlightOperationsReportForm>();
+        container.RegisterType<DailySalesReportForm>();
         container.RegisterType<MainForm>();
         container.RegisterType<AirplanesForm>();
         container.RegisterType<AirplaneEditForm>();
