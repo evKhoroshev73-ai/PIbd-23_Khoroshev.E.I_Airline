@@ -12,6 +12,7 @@ namespace AirlineManagement.Forms
         private readonly IEmployeeRepository _employees;
         private ComboBox cmbFlight = null!, cmbEmployee = null!;
         private TextBox txtCount = null!, txtPrice = null!;
+        private DateTimePicker saleDate = null!;
         private Button btnSave = null!;
 
         public TicketSaleItemAddForm(ITicketSaleItemRepository repository, IFlightRepository flights,
@@ -32,10 +33,12 @@ namespace AirlineManagement.Forms
             cmbEmployee = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, DisplayMember = nameof(Employee.FullName) };
             txtCount = new TextBox();
             txtPrice = new TextBox();
+            saleDate = new DateTimePicker { Format = DateTimePickerFormat.Short, Value = DateTime.Today };
             btnSave = new Button { Text = "Сохранить", Enabled = false };
             btnSave.Click += (_, _) => Save();
 
-            FormLayout.ConfigureEditor(this, new System.Drawing.Size(560, 320), btnSave,
+            FormLayout.ConfigureEditor(this, new System.Drawing.Size(560, 350), btnSave,
+                ("Дата продажи:", saleDate),
                 ("Рейс:", cmbFlight),
                 ("Сотрудник:", cmbEmployee),
                 ("Кол-во билетов:", txtCount),
@@ -68,7 +71,7 @@ namespace AirlineManagement.Forms
             }
 
             if (!FormAction.Try(this, "Не удалось сохранить продажу билетов.", () =>
-                _repository.CreateTicketSaleItem(TicketSaleItem.CreateElement(0, flight.Id, employee.Id, tickets, price))))
+                _repository.CreateTicketSaleItem(TicketSaleItem.CreateElement(0, flight.Id, employee.Id, tickets, price, DateOnly.FromDateTime(saleDate.Value)))))
                 return;
 
             DialogResult = DialogResult.OK;

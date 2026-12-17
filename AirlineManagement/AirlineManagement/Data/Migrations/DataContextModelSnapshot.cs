@@ -1,4 +1,3 @@
-﻿
 using System;
 using AirlineManagement.Data;
 using Microsoft.EntityFrameworkCore;
@@ -163,6 +162,9 @@ namespace AirlineManagement.Data.Migrations
 
                     b.Property<decimal>("PricePerTicket")
                         .HasColumnType("numeric");
+
+                    b.Property<DateOnly?>("SaleDate")
+                        .HasColumnType("date");
 
                     b.Property<int>("TicketsSold")
                         .HasColumnType("integer");

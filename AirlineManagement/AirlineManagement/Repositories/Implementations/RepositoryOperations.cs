@@ -137,7 +137,7 @@ namespace AirlineManagement.Repositories.Implementations
                     x.FlightId, x.AirplaneId, x.EmployeeId, x.OccupiedSeats, x.FlightDate, x.Days,
                     CrewEmployeeIds = x.CrewMembers.Select(m => m.EmployeeId).Order().ToArray()
                 },
-                TicketSaleItem t => new { t.FlightId, t.EmployeeId, t.TicketsSold, t.PricePerTicket },
+                TicketSaleItem t => new { t.FlightId, t.EmployeeId, t.TicketsSold, t.PricePerTicket, t.SaleDate },
                 _ => new { Id = _idOf(entity) }
             };
             _logger.LogInformation("{Operation}: входные данные {@Input}", operation, input);

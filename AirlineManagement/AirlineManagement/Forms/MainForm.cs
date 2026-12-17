@@ -30,6 +30,10 @@ namespace AirlineManagement.Forms
             operationsMenu.DropDownItems.Add(new ToolStripMenuItem("Выполнение полетов", null, (s, e) => OpenForm<FlightExecutionsForm>()));
             operationsMenu.DropDownItems.Add(new ToolStripMenuItem("Продажа билетов", null, (s, e) => OpenForm<TicketSaleItemsForm>()));
 
+            reportsMenu.DropDownItems.Add(new ToolStripMenuItem("Справочники (Word)", null, (s, e) => OpenForm<CatalogReportForm>()));
+            reportsMenu.DropDownItems.Add(new ToolStripMenuItem("Операции по рейсу за период (Excel)", null, (s, e) => OpenForm<FlightOperationsReportForm>()));
+            reportsMenu.DropDownItems.Add(new ToolStripMenuItem("Продажи по рейсам за день (PDF)", null, (s, e) => OpenForm<DailySalesReportForm>()));
+
             menuStrip.Items.Add(dictionariesMenu);
             menuStrip.Items.Add(operationsMenu);
             menuStrip.Items.Add(reportsMenu);

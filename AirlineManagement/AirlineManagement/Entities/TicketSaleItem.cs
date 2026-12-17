@@ -13,8 +13,9 @@ namespace AirlineManagement.Entities
         public int EmployeeId { get; private set; }
         public int TicketsSold { get; private set; }
         public decimal PricePerTicket { get; private set; }
+        public DateOnly? SaleDate { get; private set; }
 
-        public static TicketSaleItem CreateElement(int id, int flightId, int employeeId, int ticketsSold, decimal pricePerTicket)
+        public static TicketSaleItem CreateElement(int id, int flightId, int employeeId, int ticketsSold, decimal pricePerTicket, DateOnly saleDate)
         {
             if (flightId <= 0)
             {
@@ -42,7 +43,8 @@ namespace AirlineManagement.Entities
                 FlightId = flightId,
                 EmployeeId = employeeId,
                 TicketsSold = ticketsSold,
-                PricePerTicket = pricePerTicket
+                PricePerTicket = pricePerTicket,
+                SaleDate = saleDate
             };
         }
     }
